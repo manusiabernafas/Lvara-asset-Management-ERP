@@ -7,8 +7,8 @@ import {
 } from './types';
 
 function offsetDaysISO(days: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
+  const baseMs = Date.UTC(2026, 11, 17);
+  const d = new Date(baseMs + days * 86400000);
   return d.toISOString().slice(0, 10);
 }
 
@@ -306,7 +306,7 @@ export const DEFAULT_MAINTENANCE_LOGS: MaintenanceLog[] = [
 export const DEFAULT_AUDIT_LOGS: AuditLogEntry[] = [
   {
     id: 'aud-1',
-    timestamp: new Date(Date.now() - 86400000 * 3).toISOString(),
+    timestamp: '2026-12-14T09:15:00.000Z',
     actorName: 'Raka Pratama',
     actorEmail: 'superadmin@lvaraerpassetm.id',
     actorRole: 'super_admin',
@@ -316,7 +316,7 @@ export const DEFAULT_AUDIT_LOGS: AuditLogEntry[] = [
   },
   {
     id: 'aud-2',
-    timestamp: new Date(Date.now() - 86400000 * 2).toISOString(),
+    timestamp: '2026-12-15T11:30:00.000Z',
     actorName: 'Nadia Kusuma',
     actorEmail: 'admin@lvaraerpassetm.id',
     actorRole: 'admin',
@@ -326,7 +326,7 @@ export const DEFAULT_AUDIT_LOGS: AuditLogEntry[] = [
   },
   {
     id: 'aud-3',
-    timestamp: new Date(Date.now() - 86400000 * 1).toISOString(),
+    timestamp: '2026-12-16T08:15:00.000Z',
     actorName: 'Nadia Kusuma',
     actorEmail: 'admin@lvaraerpassetm.id',
     actorRole: 'admin',

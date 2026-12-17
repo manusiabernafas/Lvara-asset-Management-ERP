@@ -19,6 +19,7 @@ import {
 interface AnalyticsDashboardTabProps {
   assets: Asset[];
   maintenanceLogs: MaintenanceLog[];
+  referenceDate: Date;
   onExportExcel: () => void;
   onExportPDF: () => void;
 }
@@ -41,6 +42,7 @@ const STATUS_META: { status: AssetStatus; color: string }[] = [
 export default function AnalyticsDashboardTab({
   assets,
   maintenanceLogs,
+  referenceDate,
   onExportExcel,
   onExportPDF,
 }: AnalyticsDashboardTabProps) {
@@ -53,7 +55,7 @@ export default function AnalyticsDashboardTab({
     let utilizedCount = 0;
 
     for (const a of assets) {
-      const dep = calculateDepreciation(a);
+      const dep = calculateDepreciation(a, referenceDate);
       totalAcquisition += a.purchasePrice;
       totalBookValue += dep.bookValue;
       totalAccumulated += dep.accumulatedDepreciation;
@@ -72,7 +74,7 @@ export default function AnalyticsDashboardTab({
       maintenanceCount,
       utilizationRate,
     };
-  }, [assets]);
+  }, [assets, referenceDate]);
 
   // 2. Category Distribution
   const categoryStats = useMemo(() => {
@@ -88,7 +90,7 @@ export default function AnalyticsDashboardTab({
       const items = assets.filter((a) => a.category === cat);
       const acquisition = items.reduce((s, a) => s + a.purchasePrice, 0);
       const bookValue = items.reduce(
-        (s, a) => s + calculateDepreciation(a).bookValue,
+        (s, a) => s + calculateDepreciation(a, referenceDate).bookValue,
         0
       );
       return {
@@ -99,7 +101,7 @@ export default function AnalyticsDashboardTab({
         ratio: acquisition / maxVal,
       };
     });
-  }, [assets]);
+  }, [assets, referenceDate]);
 
   // 3. Status Breakdown
   const statusStats = useMemo(() => {
@@ -115,7 +117,10 @@ export default function AnalyticsDashboardTab({
   }, [assets]);
 
   // 4. Straight-line Depreciation Projection (5 Years)
-  const projection = useMemo(() => buildDepreciationProjection(assets, 5), [assets]);
+  const projection = useMemo(
+    () => buildDepreciationProjection(assets, 5, referenceDate.getUTCFullYear()),
+    [assets, referenceDate]
+  );
 
   // 5. Maintenance Cost per Category & Upcoming 30-day Service Schedule
   const maintenanceByCategory = useMemo(() => {
@@ -139,18 +144,17 @@ export default function AnalyticsDashboardTab({
   }, [assets, maintenanceLogs]);
 
   const upcomingServices = useMemo(() => {
-    const now = new Date();
-    const limit = new Date();
-    limit.setDate(now.getDate() + 30);
+    const startISO = referenceDate.toISOString().slice(0, 10);
+    const limitDate = new Date(referenceDate.getTime() + 30 * 86400000);
+    const limitISO = limitDate.toISOString().slice(0, 10);
 
     return maintenanceLogs
       .filter((log) => {
         if (!log.nextServiceDate) return false;
-        const d = new Date(`${log.nextServiceDate}T00:00:00`);
-        return d >= new Date(now.toISOString().slice(0, 10)) && d <= limit;
+        return log.nextServiceDate >= startISO && log.nextServiceDate <= limitISO;
       })
       .sort((a, b) => (a.nextServiceDate || '').localeCompare(b.nextServiceDate || ''));
-  }, [maintenanceLogs]);
+  }, [maintenanceLogs, referenceDate]);
 
   // 6. Top Locations / Departments
   const departmentStats = useMemo(() => {
@@ -159,7 +163,7 @@ export default function AnalyticsDashboardTab({
       const current = deptMap.get(a.location) || { count: 0, bookValue: 0 };
       deptMap.set(a.location, {
         count: current.count + 1,
-        bookValue: current.bookValue + calculateDepreciation(a).bookValue,
+        bookValue: current.bookValue + calculateDepreciation(a, referenceDate).bookValue,
       });
     }
     const entries = Array.from(deptMap.entries())
@@ -168,7 +172,7 @@ export default function AnalyticsDashboardTab({
       .slice(0, 6);
     const maxVal = Math.max(1, ...entries.map((e) => e.bookValue));
     return entries.map((e) => ({ ...e, ratio: e.bookValue / maxVal }));
-  }, [assets]);
+  }, [assets, referenceDate]);
 
   // SVG Geometry for Straight-Line Depreciation Curve
   const chartW = 520;

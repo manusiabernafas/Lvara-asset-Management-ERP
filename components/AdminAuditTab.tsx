@@ -18,7 +18,7 @@ import {
   UserAccount,
   UserRole,
 } from '@/lib/types';
-import { formatTanggalID } from '@/lib/depreciation';
+import { formatJamUTC, formatTanggalID } from '@/lib/depreciation';
 
 interface AdminAuditTabProps {
   currentUser: UserAccount;
@@ -296,11 +296,7 @@ export default function AdminAuditTab({
               {filteredAudit.map((entry) => (
                 <tr key={entry.id} className="hover:bg-[#F8FAFC]">
                   <td className="px-3 py-2.5 font-mono text-[11px] text-[#475569] whitespace-nowrap">
-                    {formatTanggalID(entry.timestamp)} ·{' '}
-                    {new Date(entry.timestamp).toLocaleTimeString('id-ID', {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
+                    {formatTanggalID(entry.timestamp)} · {formatJamUTC(entry.timestamp)}
                   </td>
                   <td className="px-3 py-2.5">
                     <div className="font-semibold text-[#0F172A]">{entry.actorName}</div>

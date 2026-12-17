@@ -44,7 +44,7 @@ export default function MaintenanceMutasiTab({
     preselectedAsset?.id || assets[0]?.id || ''
   );
   const [type, setType] = useState<MaintenanceType>('Servis Berkala');
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState('2026-12-17');
   const [nextServiceDate, setNextServiceDate] = useState('');
   const [cost, setCost] = useState(500000);
   const [vendorOrTechnician, setVendorOrTechnician] = useState('Tim Teknis Internal');

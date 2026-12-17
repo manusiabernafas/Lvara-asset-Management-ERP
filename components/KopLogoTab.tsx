@@ -17,6 +17,7 @@ import { formatTanggalID } from '@/lib/depreciation';
 interface KopLogoTabProps {
   kop: KopSuratConfig;
   currentUser: UserAccount;
+  todayISO: string;
   onSaveKop: (nextKop: KopSuratConfig) => void;
   onExportExcel: () => void;
   onExportPDF: () => void;
@@ -25,6 +26,7 @@ interface KopLogoTabProps {
 export default function KopLogoTab({
   kop,
   currentUser,
+  todayISO,
   onSaveKop,
   onExportExcel,
   onExportPDF,
@@ -78,8 +80,6 @@ export default function KopLogoTab({
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2600);
   };
-
-  const todayISO = new Date().toISOString().slice(0, 10);
 
   return (
     <div className="space-y-6">

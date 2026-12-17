@@ -29,6 +29,7 @@ import {
   DEFAULT_MAINTENANCE_LOGS,
   DEFAULT_USERS,
 } from '@/lib/demo-data';
+import { DEFAULT_REFERENCE_DATE } from '@/lib/depreciation';
 import { exportAssetsToExcel, exportAssetsToPDF } from '@/lib/export-reports';
 import Navbar from './Navbar';
 import HeroSection from './HeroSection';
@@ -74,12 +75,14 @@ export default function LvaraApp() {
 
   const [kopResetKey, setKopResetKey] = useState(0);
   const [mntTriggerKey, setMntTriggerKey] = useState(0);
+  const [referenceDate, setReferenceDate] = useState<Date>(DEFAULT_REFERENCE_DATE);
 
   // Hydrate safely from localStorage on mount without synchronous setState in effect body
   useEffect(() => {
     let active = true;
     Promise.resolve().then(() => {
       if (!active) return;
+      setReferenceDate(new Date());
       try {
         const savedAssets = localStorage.getItem(STORAGE_KEYS.assets);
         const savedMnt = localStorage.getItem(STORAGE_KEYS.maintenance);
@@ -424,6 +427,7 @@ export default function LvaraApp() {
                 <AssetMasterTab
                   assets={assets}
                   currentUser={currentUser}
+                  referenceDate={referenceDate}
                   onCreateAsset={handleCreateAsset}
                   onUpdateAsset={handleUpdateAsset}
                   onDeleteAsset={handleDeleteAsset}
@@ -441,6 +445,7 @@ export default function LvaraApp() {
                 <AnalyticsDashboardTab
                   assets={assets}
                   maintenanceLogs={maintenanceLogs}
+                  referenceDate={referenceDate}
                   onExportExcel={handleExportExcel}
                   onExportPDF={handleExportPDF}
                 />
@@ -462,6 +467,7 @@ export default function LvaraApp() {
                   key={kopResetKey}
                   kop={kop}
                   currentUser={currentUser}
+                  todayISO={referenceDate.toISOString().slice(0, 10)}
                   onSaveKop={handleSaveKop}
                   onExportExcel={handleExportExcel}
                   onExportPDF={handleExportPDF}

@@ -29,6 +29,7 @@ import {
 interface AssetMasterTabProps {
   assets: Asset[];
   currentUser: UserAccount;
+  referenceDate: Date;
   onCreateAsset: (assetData: Omit<Asset, 'id' | 'code' | 'updatedAt'>) => void;
   onUpdateAsset: (asset: Asset) => void;
   onDeleteAsset: (assetId: string) => void;
@@ -75,6 +76,7 @@ function statusStyle(status: AssetStatus): { color: string; bg: string } {
 export default function AssetMasterTab({
   assets,
   currentUser,
+  referenceDate,
   onCreateAsset,
   onUpdateAsset,
   onDeleteAsset,
@@ -97,7 +99,7 @@ export default function AssetMasterTab({
     serialNumber: '',
     location: '',
     pic: '',
-    purchaseDate: new Date().toISOString().slice(0, 10),
+    purchaseDate: '2026-12-17',
     purchasePrice: 10000000,
     usefulLifeYears: 4,
     condition: 'Sangat Baik',
@@ -335,7 +337,7 @@ export default function AssetMasterTab({
             </thead>
             <tbody className="divide-y divide-[#F1F5F9]">
               {filteredAssets.map((asset) => {
-                const dep = calculateDepreciation(asset);
+                const dep = calculateDepreciation(asset, referenceDate);
                 const st = statusStyle(asset.status);
                 return (
                   <tr key={asset.id} className="transition hover:bg-[#F8FAFC]">
@@ -414,7 +416,7 @@ export default function AssetMasterTab({
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filteredAssets.map((asset) => {
-            const dep = calculateDepreciation(asset);
+            const dep = calculateDepreciation(asset, referenceDate);
             const st = statusStyle(asset.status);
             return (
               <div
