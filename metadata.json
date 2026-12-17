@@ -1,0 +1,6 @@
+{
+  "name": "LvaraERPAssetM",
+  "description": "Aplikasi ERP Asset Management CRUD berbasis PWA berbahasa Indonesia dengan analitik penyusutan Garis Lurus, AI Asset Prompt Bar offline, dan Custom Kop & Logo Laporan Excel/PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
