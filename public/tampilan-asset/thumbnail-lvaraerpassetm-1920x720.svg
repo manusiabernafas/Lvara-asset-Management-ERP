@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="720" viewBox="0 0 1920 720">
+  <defs>
+    <pattern id="microgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(15, 23, 42, 0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background #F8FAFC + Micro-grid -->
+  <rect width="1920" height="720" fill="#F8FAFC"/>
+  <rect width="1920" height="720" fill="url(#microgrid)"/>
+
+  <!-- Right Steel Slate Showcase Band -->
+  <rect x="1160" y="0" width="760" height="720" fill="#334155"/>
+  <!-- Stepped Pixel Divider Vertical -->
+  <rect x="1136" y="0" width="24" height="120" fill="#38BDF8"/>
+  <rect x="1136" y="120" width="24" height="140" fill="#0F172A"/>
+  <rect x="1112" y="160" width="24" height="100" fill="#334155"/>
+  <rect x="1136" y="260" width="24" height="180" fill="#334155"/>
+  <rect x="1112" y="440" width="48" height="120" fill="#38BDF8"/>
+  <rect x="1136" y="560" width="24" height="160" fill="#0F172A"/>
+
+  <!-- Left Content Area -->
+  <!-- Pixel Vault Emblem -->
+  <g transform="translate(88, 72)">
+    <rect x="0" y="0" width="68" height="68" rx="12" fill="#334155" stroke="#0F172A" stroke-width="4"/>
+    <rect x="14" y="14" width="40" height="12" fill="#38BDF8"/>
+    <rect x="18" y="32" width="32" height="22" fill="#F1F5F9"/>
+    <rect x="28" y="38" width="12" height="10" fill="#10B981"/>
+  </g>
+
+  <text x="176" y="102" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700" fill="#0F172A">LvaraERPAssetM</text>
+  <text x="176" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#475569">ERP Asset Management PWA · Bahasa Indonesia</text>
+
+  <!-- Main Headline -->
+  <text x="88" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="68" font-weight="800" fill="#0F172A">Aset terdata.</text>
+  <text x="88" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="68" font-weight="800" fill="#334155">Nilai terjaga.</text>
+
+  <text x="88" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" fill="#475569">Kelola inventaris aset tetap, penyusutan Garis Lurus 0%, log servis, dan laporan ber-kop.</text>
+
+  <!-- Feature Chips Grid (2x3) -->
+  <!-- Card 1 -->
+  <rect x="88" y="410" width="310" height="114" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="108" y="430" width="14" height="14" fill="#38BDF8"/>
+  <text x="132" y="444" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#0F172A">AI Prompt Bar Offline</text>
+  <text x="108" y="476" font-family="system-ui, sans-serif" font-size="15" fill="#475569">Tambah aset &amp; log servis otomatis</text>
+  <text x="108" y="500" font-family="system-ui, sans-serif" font-size="15" fill="#475569">dari perintah bahasa Indonesia.</text>
+
+  <!-- Card 2 -->
+  <rect x="420" y="410" width="310" height="114" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="440" y="430" width="14" height="14" fill="#10B981"/>
+  <text x="464" y="444" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#0F172A">CRUD Aset &amp; Mutasi</text>
+  <text x="440" y="476" font-family="system-ui, sans-serif" font-size="15" fill="#475569">Mode Tabel/Grid, kode AST-001,</text>
+  <text x="440" y="500" font-family="system-ui, sans-serif" font-size="15" fill="#475569">riwayat perpindahan lokasi &amp; PIC.</text>
+
+  <!-- Card 3 -->
+  <rect x="752" y="410" width="310" height="114" rx="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="772" y="430" width="14" height="14" fill="#F59E0B"/>
+  <text x="796" y="444" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Analitik 6 KPI &amp; 5 Grafik</text>
+  <text x="772" y="476" font-family="system-ui, sans-serif" font-size="15" fill="#475569">Nilai buku Garis Lurus 0%, biaya</text>
+  <text x="772" y="500" font-family="system-ui, sans-serif" font-size="15" fill="#475569">servis &amp; jadwal 30 hari ke depan.</text>
+
+  <!-- Card 4 -->
+  <rect x="88" y="544" width="475" height="110" rx="14" fill="#F1F5F9" stroke="#334155" stroke-width="2.5"/>
+  <rect x="108" y="564" width="14" height="14" fill="#334155"/>
+  <text x="132" y="578" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#0F172A">Custom Kop &amp; Logo Export PDF / Excel</text>
+  <text x="108" y="610" font-family="system-ui, sans-serif" font-size="15" fill="#475569">Unggah logo Base64, kop ganda, tanda tangan PDF &amp; 4 sheet .xlsx.</text>
+
+  <!-- Card 5 -->
+  <rect x="587" y="544" width="475" height="110" rx="14" fill="#F1F5F9" stroke="#334155" stroke-width="2.5"/>
+  <rect x="607" y="564" width="14" height="14" fill="#0EA5E9"/>
+  <text x="631" y="578" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#0F172A">PWA Offline-First + 2 Role RBAC</text>
+  <text x="607" y="610" font-family="system-ui, sans-serif" font-size="15" fill="#475569">Install di HP/Desktop, penyimpanan lokal &amp; Audit Log Super Admin.</text>
+
+  <!-- Right Panel: Crisp UI Mini-Mockup -->
+  <rect x="1210" y="64" width="646" height="592" rx="18" fill="#F1F5F9" stroke="#0F172A" stroke-width="4"/>
+  <!-- Top Bar inside mockup -->
+  <rect x="1210" y="64" width="646" height="54" rx="18" fill="#FFFFFF"/>
+  <rect x="1210" y="100" width="646" height="18" fill="#FFFFFF"/>
+  <circle cx="1244" cy="91" r="8" fill="#334155"/>
+  <circle cx="1270" cy="91" r="8" fill="#38BDF8"/>
+  <circle cx="1296" cy="91" r="8" fill="#10B981"/>
+  <text x="1326" y="97" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#0F172A">Dashboard Valuasi &amp; Master Aset</text>
+
+  <!-- KPI Row inside mockup -->
+  <rect x="1238" y="140" width="186" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1254" y="168" font-family="system-ui, sans-serif" font-size="14" fill="#475569">Total Unit Aset</text>
+  <text x="1254" y="208" font-family="ui-monospace, monospace" font-size="28" font-weight="700" fill="#0F172A">10 Unit</text>
+
+  <rect x="1440" y="140" width="186" height="96" rx="10" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+  <text x="1456" y="168" font-family="system-ui, sans-serif" font-size="14" fill="#E2E8F0">Nilai Buku Saat Ini</text>
+  <text x="1456" y="208" font-family="ui-monospace, monospace" font-size="24" font-weight="700" fill="#38BDF8">Rp 1,92 M</text>
+
+  <rect x="1642" y="140" width="186" height="96" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1658" y="168" font-family="system-ui, sans-serif" font-size="14" fill="#475569">Utilisasi Aset</text>
+  <text x="1658" y="208" font-family="ui-monospace, monospace" font-size="28" font-weight="700" fill="#10B981">80%</text>
+
+  <!-- Table Mockup inside right panel -->
+  <rect x="1238" y="260" width="590" height="220" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="1238" y="260" width="590" height="42" rx="10" fill="#334155"/>
+  <rect x="1238" y="290" width="590" height="12" fill="#334155"/>
+  <text x="1256" y="287" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Kode</text>
+  <text x="1350" y="287" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Nama Aset</text>
+  <text x="1610" y="287" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Nilai Buku</text>
+  <text x="1744" y="287" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Status</text>
+
+  <!-- Row 1 -->
+  <text x="1256" y="335" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#0F172A">AST-001</text>
+  <text x="1350" y="335" font-family="system-ui, sans-serif" font-size="14" fill="#0F172A">MacBook Pro 16" M3 Max</text>
+  <text x="1610" y="335" font-family="ui-monospace, monospace" font-size="14" fill="#334155">Rp 16,8 Jt</text>
+  <rect x="1736" y="317" width="76" height="24" rx="6" fill="rgba(16,185,129,0.16)"/>
+  <text x="1748" y="334" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#047857">Aktif</text>
+  <line x1="1250" y1="354" x2="1816" y2="354" stroke="#F1F5F9" stroke-width="2"/>
+
+  <!-- Row 2 -->
+  <text x="1256" y="388" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#0F172A">AST-002</text>
+  <text x="1350" y="388" font-family="system-ui, sans-serif" font-size="14" fill="#0F172A">Server Dell PowerEdge R750</text>
+  <text x="1610" y="388" font-family="ui-monospace, monospace" font-size="14" fill="#334155">Rp 53,9 Jt</text>
+  <rect x="1736" y="370" width="76" height="24" rx="6" fill="rgba(16,185,129,0.16)"/>
+  <text x="1748" y="387" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#047857">Aktif</text>
+  <line x1="1250" y1="407" x2="1816" y2="407" stroke="#F1F5F9" stroke-width="2"/>
+
+  <!-- Row 3 -->
+  <text x="1256" y="441" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#0F172A">AST-004</text>
+  <text x="1350" y="441" font-family="system-ui, sans-serif" font-size="14" fill="#0F172A">UPS APC Smart-UPS 10kVA</text>
+  <text x="1610" y="441" font-family="ui-monospace, monospace" font-size="14" fill="#334155">Rp 30,9 Jt</text>
+  <rect x="1736" y="423" width="76" height="24" rx="6" fill="rgba(245,158,11,0.18)"/>
+  <text x="1746" y="440" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#B45309">Servis</text>
+
+  <!-- Bottom Chart Strip inside right panel -->
+  <rect x="1238" y="502" width="590" height="128" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="1258" y="532" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Kurva Penyusutan Garis Lurus &amp; Distribusi Kategori</text>
+  <!-- Bars -->
+  <rect x="1258" y="556" width="220" height="14" rx="4" fill="#334155"/>
+  <rect x="1258" y="578" width="168" height="14" rx="4" fill="#38BDF8"/>
+  <rect x="1258" y="600" width="120" height="14" rx="4" fill="#10B981"/>
+  <!-- Trend line -->
+  <polyline points="1540,560 1605,574 1670,588 1735,602 1800,614" fill="none" stroke="#334155" stroke-width="4"/>
+  <polyline points="1540,614 1605,600 1670,586 1735,572 1800,558" fill="none" stroke="#38BDF8" stroke-width="4"/>
+  <circle cx="1540" cy="560" r="5" fill="#0F172A"/>
+  <circle cx="1800" cy="614" r="5" fill="#0F172A"/>
+</svg>

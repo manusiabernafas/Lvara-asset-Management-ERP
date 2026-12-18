@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   BarChart3,
   Building2,
@@ -497,9 +498,17 @@ export default function LvaraApp() {
           <span className="font-pixel text-sm font-bold text-[#0F172A]">
             LvaraERPAssetM
           </span>
-          <span>
-            ERP Manajemen Aset Tetap · Offline-First PWA · Penyusutan Garis Lurus (0%)
-          </span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <span>
+              ERP Manajemen Aset Tetap · Offline-First PWA · Penyusutan Garis Lurus (0%)
+            </span>
+            <Link
+              href="/tampilan-asset"
+              className="font-semibold text-[#334155] underline underline-offset-4 hover:text-[#0F172A]"
+            >
+              Galeri Tampilan Asset &amp; Logo
+            </Link>
+          </div>
         </div>
       </footer>
 
